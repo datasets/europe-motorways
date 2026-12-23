@@ -1,0 +1,579 @@
+{
+  "name": "europe-motorways",
+  "title": "Motorway Length in Europe by Country since 1970",
+  "description": "Spain has the longest motorway network in the EU: about 16,000 km, up from 2,000 km in 1980. It passed France in 2004 and Germany in 2007. This is the length of motorways in 41 European countries at the end of each year since 1970, with how dense each network is.",
+  "keywords": [
+    "motorway length by country",
+    "longest motorway network in europe",
+    "motorways in europe",
+    "autobahn length",
+    "spain motorway network km",
+    "highway length europe",
+    "motorway density by country",
+    "poland motorways km",
+    "eurostat motorways"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://ec.europa.eu/eurostat/help/copyright-notice"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Length of motorways and e-roads (road_if_motorwa)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/road_if_motorwa/default/table"
+    },
+    {
+      "title": "Eurostat, Area by NUTS 3 region (reg_area3)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/reg_area3/default/table"
+    },
+    {
+      "title": "Eurostat, Population on 1 January by age and sex (demo_pjan)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 430,
+    "gate": {
+      "resources": {
+        "motorways": {
+          "key": [
+            "country",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 2010
+        },
+        "european-union": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 37
+        },
+        "density": {
+          "key": "country",
+          "maxKeyLoss": 0,
+          "minRows": 40
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "motorways",
+      "path": "data/motorways.csv",
+      "title": "Length of motorways by country and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name in English."
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Two-letter ISO 3166-1 country code (Greece is GR and the United Kingdom GB, where Eurostat writes EL and UK).",
+            "constraints": {
+              "pattern": "[A-Z]{2}"
+            }
+          },
+          {
+            "name": "eu_member",
+            "type": "string",
+            "description": "yes if the country is in the European Union today, no if not.",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year. Lengths are at 31 December. A year with no figure has no row."
+          },
+          {
+            "name": "motorway_km",
+            "type": "number",
+            "description": "Length of motorways in kilometres. 0 means the country reported none."
+          },
+          {
+            "name": "series",
+            "type": "integer",
+            "description": "Goes up by one each time there is a known change in what is counted. Compare figures only where the number is the same."
+          },
+          {
+            "name": "flag",
+            "type": "string",
+            "description": "Eurostat's own mark on the figure, as published: b, d, e, i or p. Blank for most figures."
+          },
+          {
+            "name": "flag_meaning",
+            "type": "string",
+            "description": "What the mark means: b, break in series; d, definition differs; e, estimated; i, filled in by Eurostat or another EU agency; p, provisional."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "Added by DataHub: known changes in what is counted that year, and unusually large changes Eurostat does not explain."
+          }
+        ]
+      }
+    },
+    {
+      "name": "european-union",
+      "path": "data/european-union.csv",
+      "title": "Length of motorways in the 27 EU countries together",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "area",
+            "type": "string",
+            "description": "The 27 countries in the European Union today, for every year."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year. Lengths are at 31 December."
+          },
+          {
+            "name": "motorway_km",
+            "type": "number",
+            "description": "Length of motorways in kilometres, as published by Eurostat."
+          },
+          {
+            "name": "flag",
+            "type": "string",
+            "description": "Eurostat's own mark on the figure, as published: b, d, e, i or p. Blank for most figures."
+          },
+          {
+            "name": "flag_meaning",
+            "type": "string",
+            "description": "What the mark means: b, break in series; d, definition differs; e, estimated; i, filled in by Eurostat or another EU agency; p, provisional."
+          }
+        ]
+      }
+    },
+    {
+      "name": "density",
+      "path": "data/density.csv",
+      "title": "Motorway length for each country's land area and population, latest year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name in English."
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Two-letter ISO 3166-1 country code (Greece is GR and the United Kingdom GB, where Eurostat writes EL and UK).",
+            "constraints": {
+              "pattern": "[A-Z]{2}"
+            }
+          },
+          {
+            "name": "eu_member",
+            "type": "string",
+            "description": "yes if the country is in the European Union today, no if not.",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Latest year with a motorway figure."
+          },
+          {
+            "name": "motorway_km",
+            "type": "number",
+            "description": "Length of motorways in kilometres at the end of that year."
+          },
+          {
+            "name": "land_area_km2",
+            "type": "number",
+            "description": "Land area in square kilometres, without lakes and rivers. France includes its overseas regions, and Cyprus the whole island. Blank where Eurostat has none."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "People living in the country on 1 January of that year. Blank where Eurostat has none."
+          },
+          {
+            "name": "km_per_1000_km2",
+            "type": "number",
+            "description": "Kilometres of motorway per 1,000 square kilometres of land. Calculated by DataHub."
+          },
+          {
+            "name": "km_per_100000_people",
+            "type": "number",
+            "description": "Kilometres of motorway per 100,000 people. Calculated by DataHub."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "spain-overtakes",
+      "title": "Spain's motorways grew from 2,000 km in 1980 to 16,000 km, passing Germany's in 2007",
+      "description": "Length of motorways in the four EU countries with the most, and Poland. Spain's figure includes its free dual carriageways, called autovías. Germany includes East Germany throughout.",
+      "resources": [
+        "motorways"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.motorway_km)",
+            "as": "km"
+          },
+          {
+            "filter": {
+              "and": [
+                "datum.yr >= 1970",
+                {
+                  "field": "country",
+                  "oneOf": [
+                    "Spain",
+                    "Germany",
+                    "France",
+                    "Italy",
+                    "Poland"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ],
+            "groupby": [
+              "country"
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.2
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    1970,
+                    2033
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "values": [
+                    1970,
+                    1980,
+                    1990,
+                    2000,
+                    2010,
+                    2020
+                  ],
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "km",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Length of motorways (km)",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    17000
+                  ],
+                  "nice": false
+                }
+              },
+              "color": {
+                "field": "country",
+                "type": "nominal",
+                "scale": {
+                  "domain": [
+                    "Spain",
+                    "Germany",
+                    "France",
+                    "Italy",
+                    "Poland"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d",
+                    "#8b929d",
+                    "#8b929d",
+                    "#8b929d"
+                  ]
+                },
+                "legend": null
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "km",
+                  "type": "quantitative",
+                  "title": "Motorways (km)",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == datum.last"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 13
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    1970,
+                    2033
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "values": [
+                    1970,
+                    1980,
+                    1990,
+                    2000,
+                    2010,
+                    2020
+                  ],
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "km",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "country",
+                "type": "nominal"
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.country == 'Spain'",
+                  "value": "#111827"
+                },
+                "value": "#5b6270"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "density",
+      "title": "The Netherlands has 83 km of motorway per 1,000 square km, over twice as much as Germany",
+      "description": "The ten countries with the most motorway for their land area, in the latest year available (2023 to 2025).",
+      "resources": [
+        "density"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "filter": "isValid(datum.km_per_1000_km2) && datum.km_per_1000_km2 !== ''"
+          },
+          {
+            "calculate": "toNumber(datum.km_per_1000_km2)",
+            "as": "dens"
+          },
+          {
+            "calculate": "toNumber(datum.motorway_km)",
+            "as": "km"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "window": [
+              {
+                "op": "rank",
+                "as": "place"
+              }
+            ],
+            "sort": [
+              {
+                "field": "dens",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.place <= 10"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "country",
+            "type": "nominal",
+            "sort": "-x",
+            "axis": {
+              "title": null,
+              "labelFontSize": 13,
+              "ticks": false,
+              "domain": false
+            }
+          },
+          "x": {
+            "field": "dens",
+            "type": "quantitative",
+            "axis": {
+              "title": "Motorway per 1,000 square km of land (km)",
+              "tickCount": 5
+            },
+            "scale": {
+              "domain": [
+                0,
+                90
+              ],
+              "nice": false
+            }
+          },
+          "tooltip": [
+            {
+              "field": "country",
+              "type": "nominal",
+              "title": "Country"
+            },
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "title": "Year",
+              "format": "d"
+            },
+            {
+              "field": "dens",
+              "type": "quantitative",
+              "title": "Per 1,000 square km (km)",
+              "format": ".1f"
+            },
+            {
+              "field": "km",
+              "type": "quantitative",
+              "title": "Motorways (km)",
+              "format": ",.0f"
+            }
+          ]
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "height": {
+                "band": 0.68
+              }
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.country == 'Netherlands'",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "fontSize": 12,
+              "color": "#374151"
+            },
+            "encoding": {
+              "text": {
+                "field": "dens",
+                "type": "quantitative",
+                "format": ".0f"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
