@@ -489,7 +489,11 @@
           "y": {
             "field": "country",
             "type": "nominal",
-            "sort": "-x",
+            "sort": {
+              "field": "dens",
+              "op": "max",
+              "order": "descending"
+            },
             "axis": {
               "title": null,
               "labelFontSize": 13,
