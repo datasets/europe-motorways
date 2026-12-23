@@ -38,25 +38,25 @@ COUNTRIES = {
     "NO": ("Norway", "NO", "no"), "PL": ("Poland", "PL", "yes"), "PT": ("Portugal", "PT", "yes"),
     "RO": ("Romania", "RO", "yes"), "RS": ("Serbia", "RS", "no"), "SE": ("Sweden", "SE", "yes"),
     "SI": ("Slovenia", "SI", "yes"), "SK": ("Slovakia", "SK", "yes"), "TR": ("Turkey", "TR", "no"),
-    "UA": ("Ukraine", "UA", "no"), "UK": ("United Kingdom", "GB", "no"),
+    "UA": ("Ukraine", "UA", "no"),
 }
 EU = "EU27_2020"
-# Eurostat's open licence covers EU, EFTA and candidate countries. Kosovo is none of these, and the UK
-# stopped being one in January 2020 (its last figure before that is for 2018).
-LEFT_OUT = {"XK"}
-UK_LAST = 2018
+# Eurostat bars commercial reuse of data for countries outside the EU, EFTA and the official candidates,
+# so the UK and Kosovo are left out for every year.
+LEFT_OUT = {"XK", "UK"}
 FLAGS = {"b": "break in series", "d": "definition differs", "e": "estimated",
          "i": "filled in by Eurostat or another EU agency", "p": "provisional", "m": "missing"}
 
 # Changes in what is counted that Eurostat does not flag; sources in archive/PROVENANCE.md
 UNFLAGGED_BREAKS = {
-    ("DE", 1970): "East Germany is included from this year; earlier figures are West Germany only",
+    ("DE", 1970): "East Germany appears to be included from this year, and earlier figures to be West Germany only (DataHub's reading of the totals; Eurostat does not say)",
     ("SK", 2020): "Expressways are counted as motorways from this year",
+    ("UA", 1990): "Jumps from zero; Eurostat gives no reason, so earlier zeros may mean not counted",
     ("UA", 2013): "No figures for 2000 to 2012, and a much smaller network is counted from this year",
 }
 NOTES = {
     **UNFLAGGED_BREAKS,
-    ("CZ", 2016): "Most expressways were reclassified as motorways on 1 January 2016",
+    ("CZ", 2016): "Most expressways were reclassified as motorways at the start of 2016",
     ("CH", 1995): "Unusually large change; Eurostat gives no reason",
     ("CH", 1997): "Unusually large change; Eurostat gives no reason",
     ("EL", 2009): "Unusually large change; Eurostat gives no reason",
@@ -64,6 +64,10 @@ NOTES = {
     ("IT", 2021): "Unusually large change; Eurostat gives no reason",
     ("LT", 2006): "Unusually large change; Eurostat gives no reason",
     ("PT", 1998): "Unusually large change; Eurostat gives no reason",
+    ("TR", 1992): "Unusually large change; Eurostat gives no reason",
+    ("ME", 2022): "Eurostat shows zero, although a 41 km section of motorway opened in July 2022",
+    ("ME", 2023): "Eurostat shows zero, although a 41 km section of motorway opened in July 2022",
+    ("ME", 2024): "Eurostat shows zero, although a 41 km section of motorway opened in July 2022",
 }
 
 
@@ -116,7 +120,7 @@ def main():
     km = fetch("road_if_motorwa", "A.MWAY.KM.", {"tra_infr": "MWAY", "unit": "KM"})
     found = {g for g, _ in km}
     assert found == set(COUNTRIES) | LEFT_OUT | {EU}, f"list of countries changed: {found ^ (set(COUNTRIES) | LEFT_OUT | {EU})}"
-    km = {k: v for k, v in km.items() if k[0] not in LEFT_OUT and not (k[0] == "UK" and k[1] > UK_LAST)}
+    km = {k: v for k, v in km.items() if k[0] not in LEFT_OUT}
     assert min(y for _, y in km) == 1963 and all(0 <= v < 40000 for (g, _), (v, _) in km.items() if g != EU)
     assert set(NOTES) <= set(km), "a year with a note has gone"
 
@@ -129,7 +133,7 @@ def main():
                 series += 1
             rows.append([name, iso, eu, y, num(v), series, flag, words(flag), NOTES.get((g, y), "")])
             latest[g] = y
-    assert len(rows) >= 2010, len(rows)
+    assert len(rows) >= 1960, len(rows)
     write("motorways.csv", ["country", "country_code", "eu_member", "year", "motorway_km", "series",
                             "flag", "flag_meaning", "note"], rows)
 
@@ -143,13 +147,11 @@ def main():
     write("european-union.csv", ["area", "year", "motorway_km", "flag", "flag_meaning"],
           [["European Union (27 countries)", y, num(v), f, words(f)] for y, (v, f) in sorted(total.items())])
 
-    no_area = {"BA", "GE", "MD", "RS", "UA", "UK"}  # not in Eurostat's area table (the UK is there but blank)
+    no_area = {"BA", "GE", "MD", "RS", "UA"}  # not in Eurostat's area table
     area = fetch("reg_area3", "A.L0008.KM2." + "+".join(sorted(set(COUNTRIES) - no_area)), {"landuse": "L0008", "unit": "KM2"})
     people = fetch("demo_pjan", "A.NR.TOTAL.T.", {"unit": "NR", "age": "TOTAL", "sex": "T"})
     out = []
     for g, y in latest.items():
-        if g == "UK":  # its latest figure here is too old to rank
-            continue
         assert y >= 2023, f"{g}: latest figure is for {y}"
         v = km[g, y][0]
         a = [area[g, x][0] for x in sorted(x for b, x in area if b == g) if x <= y]

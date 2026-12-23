@@ -1,4 +1,4 @@
-Spain had about 2,000 km of motorway in 1980. It now has 16,000 km, a fifth of all the motorway in the European Union and more than any other member. This dataset gives the length of motorways in 41 European countries at the end of each year since 1970, and since 1963 for six of them.
+Spain had about 2,000 km of motorway in 1980. It now has 16,000 km, a fifth of all the motorway in the European Union and more than any other member. This dataset gives the length of motorways in 40 European countries at the end of each year since 1970, and since 1963 for six of them.
 
 ## What stands out
 
@@ -16,18 +16,18 @@ Spain had about 2,000 km of motorway in 1980. It now has 16,000 km, a fifth of a
 ## Caveats
 
 - **Spain's figure includes autovías,** free dual carriageways that, by the [Spanish definition](https://econet.carm.es/inicio/-/crem/anuario/a2020/TomoI/pdf/R11_fuentes_def.pdf), do not meet every requirement of a full motorway. The 2024 total is 1,900 km of toll motorway plus [14,000 km of autovías and free motorways](https://econet.carm.es/inicio/-/crem/sicrem/PU_Transporte/pdf/sec2.pdf).
-- **Germany counts only roads classed as Autobahn.** Another [3,600 km of its federal highways](https://fba.bund.de/fileadmin/user_upload/PDFs/L%C3%A4ngenstatistik/20260810_Laengenstatistik_2026.pdf) are dual carriageways, which would bring it to about 16,800 km. Spain also leaves out 1,800 km of other multi-lane roads.
+- **Germany counts only roads classed as Autobahn.** Another [3,600 km of its federal highways](https://fba.bund.de/fileadmin/user_upload/PDFs/L%C3%A4ngenstatistik/20260810_Laengenstatistik_2026.pdf) are dual carriageways, which would bring it to about 16,800 km. Spain also leaves out 1,800 km of other multi-lane roads, so it would still lead, with 17,700 km.
 - **Poland's expressways are not counted.** At the end of 2025 there were [3,500 km of them](https://publikacje.new.stat.gov.pl/file/229088/download?token=ruYaFRPY), nearly twice the length of its motorways. Czechia has counted most of its expressways as motorways since 2016, and [Slovakia](https://www.cdb.sk/en/Maps-and-statistical-outputs-of-Road-Databank/Statistical-outputs/Lenght-of-the-road.alej) since 2020, so both jump then.
-- **Germany includes East Germany from 1970.** Eurostat does not say so, but its figures for 1980 and 1990 equal East and West together, and those for 1963 to 1969 fit West Germany alone.
-- **The `series` column goes up by one at each known change in what is counted.** Other jumps that Eurostat does not explain, such as Greece in 2009, are marked in `note`.
+- **Germany includes East Germany from 1970.** This is our reading, as Eurostat does not say so: its figures for 1980 and 1990 match East and West together, and those for 1963 to 1969 fit West Germany alone.
+- **The `series` column goes up by one at each known change in what is counted.** Some other jumps that Eurostat does not explain, such as Greece in 2009, are marked in `note`, as is Montenegro, shown as zero although a first section opened in 2022.
 - **Some years are missing,** mostly before 1990; the chart draws straight lines across them. Eurostat marks some old figures, including Spain's for 1980, "definition differs".
-- **The UK stops at 2018 and Kosovo is left out,** because Eurostat's open licence covers only EU, EFTA and candidate countries.
+- **The UK and Kosovo are left out.** Eurostat does not allow commercial reuse of data for countries outside the EU, EFTA and the official candidates.
 
 ## Source and licence
 
 Eurostat, [Length of motorways and e-roads](https://ec.europa.eu/eurostat/databrowser/view/road_if_motorwa/default/table) (road_if_motorwa), reported by national authorities, with its land area and population tables. Eurostat [defines a motorway](https://ec.europa.eu/eurostat/statistics-explained/index.php/Glossary:Motorway) as a road with separate carriageways, no level crossings and no direct access to neighbouring property.
 
-Licence: [CC BY 4.0](https://ec.europa.eu/eurostat/help/copyright-notice). DataHub added the notes, `series` numbers and densities. Eurostat is not responsible for this version.
+Eurostat's [copyright notice](https://ec.europa.eu/eurostat/help/copyright-notice) allows reuse of its data if the source is credited, with the exception above. Its editorial content is under CC BY 4.0, the licence named in this package. DataHub added the notes, `series` numbers and densities. Eurostat is not responsible for this version.
 
 ## Upkeep
 

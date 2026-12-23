@@ -1,7 +1,7 @@
 {
   "name": "europe-motorways",
   "title": "Motorway Length in Europe by Country since 1970",
-  "description": "Spain has the longest motorway network in the EU: about 16,000 km, up from 2,000 km in 1980. It passed France in 2004 and Germany in 2007. This is the length of motorways in 41 European countries at the end of each year since 1970, with how dense each network is.",
+  "description": "Spain has the longest motorway network in the EU: about 16,000 km, up from 2,000 km in 1980. It passed France in 2004 and Germany in 2007. This is the length of motorways in 40 European countries at the end of each year since 1970, with how dense each network is.",
   "keywords": [
     "motorway length by country",
     "longest motorway network in europe",
@@ -48,7 +48,7 @@
           ],
           "dateField": "year",
           "maxKeyLoss": 0,
-          "minRows": 2010
+          "minRows": 1960
         },
         "european-union": {
           "key": "year",
@@ -86,7 +86,7 @@
           {
             "name": "country_code",
             "type": "string",
-            "description": "Two-letter ISO 3166-1 country code (Greece is GR and the United Kingdom GB, where Eurostat writes EL and UK).",
+            "description": "Two-letter ISO 3166-1 country code (Greece is GR, where Eurostat writes EL).",
             "constraints": {
               "pattern": "[A-Z]{2}"
             }
@@ -193,7 +193,7 @@
           {
             "name": "country_code",
             "type": "string",
-            "description": "Two-letter ISO 3166-1 country code (Greece is GR and the United Kingdom GB, where Eurostat writes EL and UK).",
+            "description": "Two-letter ISO 3166-1 country code (Greece is GR, where Eurostat writes EL).",
             "constraints": {
               "pattern": "[A-Z]{2}"
             }
@@ -247,7 +247,7 @@
     {
       "name": "spain-overtakes",
       "title": "Spain's motorways grew from 2,000 km in 1980 to 16,000 km, passing Germany's in 2007",
-      "description": "Length of motorways in the four EU countries with the most, and Poland. Spain's figure includes its free dual carriageways, called autovías. Germany includes East Germany throughout.",
+      "description": "Length of motorways in the four EU countries with the most, and Poland. Spain's figure includes its free dual carriageways, called autovías. Germany appears to include East Germany throughout.",
       "resources": [
         "motorways"
       ],

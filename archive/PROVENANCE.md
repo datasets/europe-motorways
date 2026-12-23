@@ -1,6 +1,6 @@
 # Provenance
 
-All files retrieved 23 December 2026 with User-Agent `DataHub (datahub.io)`. ec.europa.eu's robots.txt does not bar the paths used. The raw files are on disk only, not in git, because they hold figures for the UK after 2018 and for Kosovo that Eurostat's open licence does not cover.
+All files retrieved 23 December 2026 with User-Agent `DataHub (datahub.io)`. ec.europa.eu's robots.txt does not bar the paths used. The raw files are on disk only, not in git, because they hold figures for the UK and Kosovo, which Eurostat does not allow for commercial reuse.
 
 | File | URL | Last updated by Eurostat | sha256 |
 |---|---|---|---|
@@ -12,7 +12,7 @@ All files retrieved 23 December 2026 with User-Agent `DataHub (datahub.io)`. ec.
 
 https://ec.europa.eu/eurostat/help/copyright-notice: "Reuse of statistical data, metadata, publications, and other dissemination tools published on this website for commercial or non-commercial purposes is authorised provided the source is acknowledged." Editorial content is licensed under CC BY 4.0. "When reuse involves translations of publications or modifications to the data or text, this must be stated clearly to the end user of the information. A disclaimer regarding the non-responsibility of Eurostat shall be included."
 
-Exception, not for commercial reuse: "Data for countries other than: Member States of the European Union (EU); Member States of the European Free Trade Association (EFTA); official EU acceding and candidate countries." In this table that means Kosovo, which is left out, and the UK since it left the EU on 31 January 2020. UK figures are kept up to 2018, when it was a member, and those for 2021 to 2024 are left out. Neither the table nor its metadata names any other exception.
+Exception, not for commercial reuse: "Data for countries other than: Member States of the European Union (EU); Member States of the European Free Trade Association (EFTA); official EU acceding and candidate countries." In this table that means Kosovo and the UK, which are left out for every year. Neither the table nor its metadata names any other exception.
 
 ## Definition
 
